@@ -51,6 +51,14 @@ class role::balancer::services {
     if($infopage) {
       include ::profile::services::shiftleader::haproxy::frontend
     }
+
+    $fasitapi = lookup('profile::fasit::hostname', {
+      'default_value' => undef,
+      'value_type'    => Optional[String],
+    })
+    if($fasitapi) {
+      include ::profile::services::fasit::haproxy::frontend
+    }
   } else {
     notify { 'Base-Only':
       message => 'Only role::base applied due to missing region fact',
